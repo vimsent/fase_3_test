@@ -1,0 +1,21 @@
+// Especifica la versión de la sintaxis de Protocol Buffers.
+syntax = "proto3";
+
+// Define el paquete de Go que se generará. Evita colisiones de nombres.
+option go_package = "/proto";
+
+// El servicio "Greeter" define un conjunto de funciones remotas.
+service LesterService {
+  // Nuestra función remota. Recibe un HelloRequest y devuelve un HelloResponse.
+  rpc MichaelOffer (MichaelRequest) returns (MichaelResponse);
+}
+
+// El mensaje de solicitud. Contiene el nombre de la persona a saludar.
+message MichaelRequest {
+  string offer = 1;
+}
+
+// El mensaje de respuesta. Contendrá el saludo final.
+message MichaelResponse {
+  string message = 1;
+}
