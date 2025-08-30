@@ -71,7 +71,10 @@ func (x *MichaelRequest) GetOffer() string {
 // El mensaje de respuesta. Contendrá el saludo final.
 type MichaelResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
+	Botin         uint64                 `protobuf:"varint,1,opt,name=botin,proto3" json:"botin,omitempty"`
+	PFranklin     int32                  `protobuf:"varint,2,opt,name=pFranklin,proto3" json:"pFranklin,omitempty"`
+	PTrevor       int32                  `protobuf:"varint,3,opt,name=pTrevor,proto3" json:"pTrevor,omitempty"`
+	RPolicial     int32                  `protobuf:"varint,4,opt,name=rPolicial,proto3" json:"rPolicial,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -106,11 +109,32 @@ func (*MichaelResponse) Descriptor() ([]byte, []int) {
 	return file_msg_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *MichaelResponse) GetMessage() string {
+func (x *MichaelResponse) GetBotin() uint64 {
 	if x != nil {
-		return x.Message
+		return x.Botin
 	}
-	return ""
+	return 0
+}
+
+func (x *MichaelResponse) GetPFranklin() int32 {
+	if x != nil {
+		return x.PFranklin
+	}
+	return 0
+}
+
+func (x *MichaelResponse) GetPTrevor() int32 {
+	if x != nil {
+		return x.PTrevor
+	}
+	return 0
+}
+
+func (x *MichaelResponse) GetRPolicial() int32 {
+	if x != nil {
+		return x.RPolicial
+	}
+	return 0
 }
 
 var File_msg_proto protoreflect.FileDescriptor
@@ -119,9 +143,12 @@ const file_msg_proto_rawDesc = "" +
 	"\n" +
 	"\tmsg.proto\"&\n" +
 	"\x0eMichaelRequest\x12\x14\n" +
-	"\x05offer\x18\x01 \x01(\tR\x05offer\"+\n" +
-	"\x0fMichaelResponse\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage2B\n" +
+	"\x05offer\x18\x01 \x01(\tR\x05offer\"}\n" +
+	"\x0fMichaelResponse\x12\x14\n" +
+	"\x05botin\x18\x01 \x01(\x04R\x05botin\x12\x1c\n" +
+	"\tpFranklin\x18\x02 \x01(\x05R\tpFranklin\x12\x18\n" +
+	"\apTrevor\x18\x03 \x01(\x05R\apTrevor\x12\x1c\n" +
+	"\trPolicial\x18\x04 \x01(\x05R\trPolicial2B\n" +
 	"\rLesterService\x121\n" +
 	"\fMichaelOffer\x12\x0f.MichaelRequest\x1a\x10.MichaelResponseB\bZ\x06/protob\x06proto3"
 

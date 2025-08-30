@@ -17,5 +17,8 @@ message MichaelRequest {
 
 // El mensaje de respuesta. Contendrá el saludo final.
 message MichaelResponse {
-  string message = 1;
+  uint64 botin = 1;
+  int32 pFranklin = 2;
+  int32 pTrevor = 3;
+  int32 rPolicial = 4;
 }

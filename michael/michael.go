@@ -18,8 +18,8 @@ const (
 func main() {
 	//Esperar 5 segundos antes de iniciar el cliente 1
 	//Para asegurarse de que el servidor este listo antes de que el cliente intente conectarse
-	log.Println("Esperando 5 segundos para iniciar al cliente 1 ...")
-	time.Sleep(5 * time.Second)
+	log.Println("Esperando 2 segundos para iniciar al cliente 1 ...")
+	time.Sleep(2 * time.Second)
 
 	//Conectar al servidor gRPC
 	conn, err := grpc.Dial(address, grpc.WithInsecure())
@@ -48,5 +48,5 @@ func main() {
 
 	//Imprimir el resultado de la operación
 	//El servidor gRPC devuelve un mensaje de tipo OperationResponse, que contiene el resultado de la operación
-	fmt.Println("Resultado de la operación '%s': %s\n", operation, resp.Message)
+	fmt.Printf("Oferta de Lester: '%s': %d\n", operation, resp.Botin)
 }
