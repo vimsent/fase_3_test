@@ -75,6 +75,7 @@ type MichaelResponse struct {
 	PFranklin     int32                  `protobuf:"varint,2,opt,name=pFranklin,proto3" json:"pFranklin,omitempty"`
 	PTrevor       int32                  `protobuf:"varint,3,opt,name=pTrevor,proto3" json:"pTrevor,omitempty"`
 	RPolicial     int32                  `protobuf:"varint,4,opt,name=rPolicial,proto3" json:"rPolicial,omitempty"`
+	POferta       string                 `protobuf:"bytes,5,opt,name=pOferta,proto3" json:"pOferta,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,18 +138,26 @@ func (x *MichaelResponse) GetRPolicial() int32 {
 	return 0
 }
 
+func (x *MichaelResponse) GetPOferta() string {
+	if x != nil {
+		return x.POferta
+	}
+	return ""
+}
+
 var File_msg_proto protoreflect.FileDescriptor
 
 const file_msg_proto_rawDesc = "" +
 	"\n" +
 	"\tmsg.proto\"&\n" +
 	"\x0eMichaelRequest\x12\x14\n" +
-	"\x05offer\x18\x01 \x01(\tR\x05offer\"}\n" +
+	"\x05offer\x18\x01 \x01(\tR\x05offer\"\x97\x01\n" +
 	"\x0fMichaelResponse\x12\x14\n" +
 	"\x05botin\x18\x01 \x01(\x04R\x05botin\x12\x1c\n" +
 	"\tpFranklin\x18\x02 \x01(\x05R\tpFranklin\x12\x18\n" +
 	"\apTrevor\x18\x03 \x01(\x05R\apTrevor\x12\x1c\n" +
-	"\trPolicial\x18\x04 \x01(\x05R\trPolicial2B\n" +
+	"\trPolicial\x18\x04 \x01(\x05R\trPolicial\x12\x18\n" +
+	"\apOferta\x18\x05 \x01(\tR\apOferta2B\n" +
 	"\rLesterService\x121\n" +
 	"\fMichaelOffer\x12\x0f.MichaelRequest\x1a\x10.MichaelResponseB\bZ\x06/protob\x06proto3"
 

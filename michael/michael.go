@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"time"
 
@@ -16,9 +15,9 @@ const (
 )
 
 func main() {
-	//Esperar 5 segundos antes de iniciar el cliente 1
+	//Esperar 2 segundos para iniciar a Michael
 	//Para asegurarse de que el servidor este listo antes de que el cliente intente conectarse
-	log.Println("Esperando 2 segundos para iniciar al cliente 1 ...")
+	log.Println("Esperando 2 segundos para iniciar el programa...")
 	time.Sleep(2 * time.Second)
 
 	//Conectar al servidor gRPC
@@ -35,18 +34,54 @@ func main() {
 	// 3. Preparamos el contexto y los datos para la llamada remota.
 	//    Un contexto puede llevar deadlines, cancelaciones, y otros valores a través
 	//    de las llamadas.
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-	defer cancel()
+	//ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	//defer cancel()
 
-	operation := "request_job"
-	//Enviar la operación al servidor gRPC
-	//El servidor gRPC espera un mensaje de tipo OperationRequest, que contiene la operación a realizar
-	resp, err := client.MichaelOffer(ctx, &pb.MichaelRequest{Offer: operation})
-	if err != nil {
-		log.Fatalf("Error al enviar la operación: %v", err)
+	// Use background context without timeout
+	ctx := context.Background()
+	//------------------------------------FASE 1------------------------------------
+	operation := "solicitar_trabajo"
+	log.Println("Michael solicita trabajo a Lester...")
+	count := 0
+	for {
+		count++
+		log.Printf("Intento %d", count)
+		resp, err := client.MichaelOffer(ctx, &pb.MichaelRequest{Offer: operation})
+		if err != nil {
+			log.Fatalf("Error al enviar la operación: %v", err)
+		}
+		//Imprimir el resultado de la operación
+		//El servidor gRPC devuelve un mensaje de tipo OperationResponse, que contiene el resultado de la operación
+		if resp.POferta == "rechazo" {
+			log.Printf("Lester no tiene oferta (10%% probabilidad)")
+			log.Printf("Se vuelve a solicitar trabajo...")
+			continue
+		} else {
+			log.Printf("Oferta de Lester:")
+			log.Printf("Botín: %d\n", resp.Botin)
+			log.Printf("Éxito Franklin: %d%%", resp.PFranklin)
+			log.Printf("Éxito Trevor: %d%%", resp.PTrevor)
+			log.Printf("Riesgo Policial: %d%%", resp.RPolicial)
+			if resp.PFranklin > 50 || resp.PTrevor > 50 {
+				if resp.RPolicial < 80 {
+					log.Printf("Trabajo aceptado")
+					end_phase := "aceptar"
+					resp2, err := client.MichaelOffer(ctx, &pb.MichaelRequest{Offer: end_phase})
+					if err != nil {
+						log.Fatalf("Error al enviar la operación: %v", err)
+					}
+					if resp2.POferta == "end_phase" {
+						log.Printf("Lester confirma fin de fase 1")
+						break
+					}
+				}
+			} else {
+				log.Printf("Trabajo no cumple requisitos mínimos")
+				log.Printf("Consultando a Lester por nueva oferta...")
+			}
+			time.Sleep(2 * time.Second)
+		}
 	}
+	//--------------------------------------FIN FASE 1-----------------------------------
 
-	//Imprimir el resultado de la operación
-	//El servidor gRPC devuelve un mensaje de tipo OperationResponse, que contiene el resultado de la operación
-	fmt.Printf("Oferta de Lester: '%s': %d\n", operation, resp.Botin)
 }

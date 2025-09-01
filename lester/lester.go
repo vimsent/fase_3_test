@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/csv"
 	"log"
+	"math/rand"
 	"net"
 	"os"
 	"strconv"
+	"sync" // Add sync for mutex
+	"time"
 
 	// Importamos el código generado por protoc
 	pb "lester/proto" // Reemplaza con el path de tu módulo
@@ -18,11 +21,15 @@ import (
 // Esto asegura la compatibilidad hacia adelante si se añaden más RPCs al servicio.
 type server struct {
 	pb.UnimplementedLesterServiceServer
-	offers []*pb.MichaelResponse
+	offers       []*pb.MichaelResponse
+	currentIndex int32
+	mutex        sync.Mutex // Add mutex for thread safety
 }
 
 func NewServer() *server {
-	s := &server{}
+	s := &server{
+		currentIndex: 0, // Initialize index to 0
+	}
 	s.loadOffersFromCSV("ofertas_lester.csv")
 	return s
 }
@@ -76,19 +83,50 @@ func (s *server) loadOffersFromCSV(filename string) {
 func (s *server) MichaelOffer(ctx context.Context, in *pb.MichaelRequest) (*pb.MichaelResponse, error) {
 	log.Printf("Recibida petición de: %v", in.GetOffer())
 
-	// For now, return the first offer from CSV
-	// You can modify this logic based on the request content
-	if len(s.offers) > 0 {
-		return s.offers[2], nil
+	s.mutex.Lock()         // Lock for thread safety
+	defer s.mutex.Unlock() // Unlock when function returns
+	if in.GetOffer() == "aceptar" {
+		log.Printf("Aceptación de oferta recibida")
+		log.Printf("Enviando confirmación de fin de fase...")
+		end_phase := "end_phase"
+		return &pb.MichaelResponse{
+			// Assuming your pb.MichaelResponse has an appropriate field
+			// For example, if it has a field called "Value":
+			POferta: end_phase,
+		}, nil
 	}
 
-	// Fallback if no CSV data loaded
-	return &pb.MichaelResponse{
-		Botin:     150000,
-		PFranklin: 27,
-		PTrevor:   60,
-		RPolicial: 30,
-	}, nil
+	rand.Seed(time.Now().UnixNano())
+	if rand.Float64() > 0.9 {
+		log.Printf("No hay ofertas disponibles para Michael")
+		log.Printf("Enviando mensaje a Michael...")
+		reject := "rechazo"
+		return &pb.MichaelResponse{
+			// Assuming your pb.MichaelResponse has an appropriate field
+			// For example, if it has a field called "Value":
+			POferta: reject,
+		}, nil
+	}
+
+	// Get current offer and move to next one
+	if s.currentIndex == 3 {
+		log.Printf("3 rechazos detectados, se esperan 10 segundos...")
+		time.Sleep(10 * time.Second)
+	}
+	offer := s.offers[s.currentIndex]
+	s.currentIndex = (s.currentIndex + 1) % int32(len(s.offers))
+
+	log.Printf("Returning offer %d of %d", s.currentIndex, len(s.offers))
+	return offer, nil
+	/*
+		test := int32(99) // Use int32 to match protobuf types
+		return &pb.MichaelResponse{
+			// Assuming your pb.MichaelResponse has an appropriate field
+			// For example, if it has a field called "Value":
+			RPolicial: test,
+		}, nil
+	*/
+
 }
 
 func main() {

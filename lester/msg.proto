@@ -21,4 +21,5 @@ message MichaelResponse {
   int32 pFranklin = 2;
   int32 pTrevor = 3;
   int32 rPolicial = 4;
+  string pOferta = 5;
 }
