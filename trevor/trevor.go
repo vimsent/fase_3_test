@@ -36,6 +36,8 @@ func (s *server) Distraccion(ctx context.Context, in *pb.TrevorRequest) (*pb.Tre
 		log.Printf("Turno %d", turnos)
 		turnos++
 	}
+	log.Printf("Trevor termina distracción con éxito")
+	log.Printf("Enviando resultado a Michael...")
 	return &pb.TrevorResponse{
 		Resultado: "exito",
 	}, nil
