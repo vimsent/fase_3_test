@@ -11,8 +11,38 @@ import (
 )
 
 const (
-	address = "localhost:50051" // La dirección del servidor
+	address_lester   = "localhost:50051"
+	address_trevor   = "localhost:50052"
+	address_franklin = "localhost:50053"
 )
+
+// Function to communicate with either Trevor or Franklin
+func communicateWithDistractionService(ctx context.Context, address string, message string, isTrevor bool) (string, error) {
+	// Connect to the distraction service
+	conn, err := grpc.Dial(address, grpc.WithInsecure())
+	if err != nil {
+		return "", err
+	}
+	defer conn.Close()
+
+	if isTrevor {
+		// Communicate with Trevor
+		client := pb.NewTrevorServiceClient(conn)
+		response, err := client.Distraccion(ctx, &pb.TrevorRequest{Notificar: message})
+		if err != nil {
+			return "", err
+		}
+		return response.Resultado, nil
+	} else {
+		// Communicate with Franklin
+		client := pb.NewFranklinServiceClient(conn)
+		response, err := client.Distraccion(ctx, &pb.FranklinRequest{Notificar: message})
+		if err != nil {
+			return "", err
+		}
+		return response.Resultado, nil
+	}
+}
 
 func main() {
 	//Esperar 2 segundos para iniciar a Michael
@@ -21,7 +51,7 @@ func main() {
 	time.Sleep(2 * time.Second)
 
 	//Conectar al servidor gRPC
-	conn, err := grpc.Dial(address, grpc.WithInsecure())
+	conn, err := grpc.Dial(address_lester, grpc.WithInsecure())
 	if err != nil {
 		log.Fatalf("Error al conectar al servidor: %v", err)
 	}
@@ -41,8 +71,13 @@ func main() {
 	ctx := context.Background()
 	//------------------------------------FASE 1------------------------------------
 	operation := "solicitar_trabajo"
+	log.Println("Inicio FASE 1")
 	log.Println("Michael solicita trabajo a Lester...")
 	count := 0
+	var Botin_job uint64
+	var pFranklin_job int32
+	var pTrevor_job int32
+	var rPolicial_job int32
 	for {
 		count++
 		log.Printf("Intento %d", count)
@@ -66,6 +101,10 @@ func main() {
 				if resp.RPolicial < 80 {
 					log.Printf("Trabajo aceptado")
 					end_phase := "aceptar"
+					Botin_job = resp.Botin
+					pFranklin_job = resp.PFranklin
+					pTrevor_job = resp.PTrevor
+					rPolicial_job = resp.RPolicial
 					resp2, err := client.MichaelOffer(ctx, &pb.MichaelRequest{Offer: end_phase})
 					if err != nil {
 						log.Fatalf("Error al enviar la operación: %v", err)
@@ -82,6 +121,53 @@ func main() {
 			time.Sleep(2 * time.Second)
 		}
 	}
-	//--------------------------------------FIN FASE 1-----------------------------------
+	//--------------------------------------FIN-FASE-1-----------------------------------
+	log.Printf("%d %d %d %d", Botin_job, pFranklin_job, pTrevor_job, rPolicial_job)
 
+	//----------------------------------------FASE-2-------------------------------------
+	log.Println("Inicio FASE 2")
+
+	// Choose which partner to communicate with based on success probabilities
+	var chosenPartner string
+	var useTrevor bool
+	var partnerAddress string
+
+	if pTrevor_job > pFranklin_job {
+		chosenPartner = "Trevor"
+		useTrevor = true
+		partnerAddress = address_trevor
+	} else {
+		chosenPartner = "Franklin"
+		useTrevor = false
+		partnerAddress = address_franklin
+	}
+
+	log.Printf("Contactando a %s (mayor probabilidad de éxito)", chosenPartner)
+
+	// Use the reusable function to communicate with the chosen partner
+	message := "Necesito que crees una distracción para el trabajo"
+	result, err := communicateWithDistractionService(ctx, partnerAddress, message, useTrevor)
+	if err != nil {
+		log.Fatalf("Error al comunicarse con %s: %v", chosenPartner, err)
+	}
+
+	log.Printf("Respuesta de %s: %s", chosenPartner, result)
+
+	/*
+		//Conectar al servidor gRPC
+		conn2, err := grpc.Dial(address_trevor, grpc.WithInsecure())
+		if err != nil {
+			log.Fatalf("Error al conectar al servidor: %v", err)
+		}
+		defer conn2.Close()
+
+		//Crear un nuevo cliente gRPC
+		trevor_client := pb.NewTrevorServiceClient(conn2)
+		test := "hi"
+		resp_trevor, err := trevor_client.Distraccion(ctx, &pb.TrevorRequest{Notificar: test})
+		if err != nil {
+			log.Fatalf("Error al enviar la operación: %v", err)
+		}
+		log.Printf("resultado prueba: %s\n", resp_trevor.Resultado)
+	*/
 }

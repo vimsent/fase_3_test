@@ -30,7 +30,7 @@ func NewServer() *server {
 	s := &server{
 		currentIndex: 0, // Initialize index to 0
 	}
-	s.loadOffersFromCSV("ofertas_lester.csv")
+	s.loadOffersFromCSV("ofertas_pequeno.csv")
 	return s
 }
 

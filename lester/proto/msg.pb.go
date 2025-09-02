@@ -23,7 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// El mensaje de solicitud. Contiene el nombre de la persona a saludar.
 type MichaelRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offer         string                 `protobuf:"bytes,1,opt,name=offer,proto3" json:"offer,omitempty"`
@@ -68,7 +67,6 @@ func (x *MichaelRequest) GetOffer() string {
 	return ""
 }
 
-// El mensaje de respuesta. Contendrá el saludo final.
 type MichaelResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Botin         uint64                 `protobuf:"varint,1,opt,name=botin,proto3" json:"botin,omitempty"`
@@ -145,6 +143,182 @@ func (x *MichaelResponse) GetPOferta() string {
 	return ""
 }
 
+type TrevorRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notificar     string                 `protobuf:"bytes,1,opt,name=notificar,proto3" json:"notificar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrevorRequest) Reset() {
+	*x = TrevorRequest{}
+	mi := &file_msg_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrevorRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrevorRequest) ProtoMessage() {}
+
+func (x *TrevorRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_msg_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrevorRequest.ProtoReflect.Descriptor instead.
+func (*TrevorRequest) Descriptor() ([]byte, []int) {
+	return file_msg_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *TrevorRequest) GetNotificar() string {
+	if x != nil {
+		return x.Notificar
+	}
+	return ""
+}
+
+type TrevorResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resultado     string                 `protobuf:"bytes,1,opt,name=resultado,proto3" json:"resultado,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrevorResponse) Reset() {
+	*x = TrevorResponse{}
+	mi := &file_msg_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrevorResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrevorResponse) ProtoMessage() {}
+
+func (x *TrevorResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_msg_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrevorResponse.ProtoReflect.Descriptor instead.
+func (*TrevorResponse) Descriptor() ([]byte, []int) {
+	return file_msg_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TrevorResponse) GetResultado() string {
+	if x != nil {
+		return x.Resultado
+	}
+	return ""
+}
+
+type FranklinRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notificar     string                 `protobuf:"bytes,1,opt,name=notificar,proto3" json:"notificar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FranklinRequest) Reset() {
+	*x = FranklinRequest{}
+	mi := &file_msg_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FranklinRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FranklinRequest) ProtoMessage() {}
+
+func (x *FranklinRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_msg_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FranklinRequest.ProtoReflect.Descriptor instead.
+func (*FranklinRequest) Descriptor() ([]byte, []int) {
+	return file_msg_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *FranklinRequest) GetNotificar() string {
+	if x != nil {
+		return x.Notificar
+	}
+	return ""
+}
+
+type FranklinResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resultado     string                 `protobuf:"bytes,1,opt,name=resultado,proto3" json:"resultado,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FranklinResponse) Reset() {
+	*x = FranklinResponse{}
+	mi := &file_msg_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FranklinResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FranklinResponse) ProtoMessage() {}
+
+func (x *FranklinResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_msg_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FranklinResponse.ProtoReflect.Descriptor instead.
+func (*FranklinResponse) Descriptor() ([]byte, []int) {
+	return file_msg_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *FranklinResponse) GetResultado() string {
+	if x != nil {
+		return x.Resultado
+	}
+	return ""
+}
+
 var File_msg_proto protoreflect.FileDescriptor
 
 const file_msg_proto_rawDesc = "" +
@@ -157,9 +331,21 @@ const file_msg_proto_rawDesc = "" +
 	"\tpFranklin\x18\x02 \x01(\x05R\tpFranklin\x12\x18\n" +
 	"\apTrevor\x18\x03 \x01(\x05R\apTrevor\x12\x1c\n" +
 	"\trPolicial\x18\x04 \x01(\x05R\trPolicial\x12\x18\n" +
-	"\apOferta\x18\x05 \x01(\tR\apOferta2B\n" +
+	"\apOferta\x18\x05 \x01(\tR\apOferta\"-\n" +
+	"\rTrevorRequest\x12\x1c\n" +
+	"\tnotificar\x18\x01 \x01(\tR\tnotificar\".\n" +
+	"\x0eTrevorResponse\x12\x1c\n" +
+	"\tresultado\x18\x01 \x01(\tR\tresultado\"/\n" +
+	"\x0fFranklinRequest\x12\x1c\n" +
+	"\tnotificar\x18\x01 \x01(\tR\tnotificar\"0\n" +
+	"\x10FranklinResponse\x12\x1c\n" +
+	"\tresultado\x18\x01 \x01(\tR\tresultado2B\n" +
 	"\rLesterService\x121\n" +
-	"\fMichaelOffer\x12\x0f.MichaelRequest\x1a\x10.MichaelResponseB\bZ\x06/protob\x06proto3"
+	"\fMichaelOffer\x12\x0f.MichaelRequest\x1a\x10.MichaelResponse2?\n" +
+	"\rTrevorService\x12.\n" +
+	"\vDistraccion\x12\x0e.TrevorRequest\x1a\x0f.TrevorResponse2E\n" +
+	"\x0fFranklinService\x122\n" +
+	"\vDistraccion\x12\x10.FranklinRequest\x1a\x11.FranklinResponseB\bZ\x06/protob\x06proto3"
 
 var (
 	file_msg_proto_rawDescOnce sync.Once
@@ -173,16 +359,24 @@ func file_msg_proto_rawDescGZIP() []byte {
 	return file_msg_proto_rawDescData
 }
 
-var file_msg_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_msg_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_msg_proto_goTypes = []any{
-	(*MichaelRequest)(nil),  // 0: MichaelRequest
-	(*MichaelResponse)(nil), // 1: MichaelResponse
+	(*MichaelRequest)(nil),   // 0: MichaelRequest
+	(*MichaelResponse)(nil),  // 1: MichaelResponse
+	(*TrevorRequest)(nil),    // 2: TrevorRequest
+	(*TrevorResponse)(nil),   // 3: TrevorResponse
+	(*FranklinRequest)(nil),  // 4: FranklinRequest
+	(*FranklinResponse)(nil), // 5: FranklinResponse
 }
 var file_msg_proto_depIdxs = []int32{
 	0, // 0: LesterService.MichaelOffer:input_type -> MichaelRequest
-	1, // 1: LesterService.MichaelOffer:output_type -> MichaelResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: TrevorService.Distraccion:input_type -> TrevorRequest
+	4, // 2: FranklinService.Distraccion:input_type -> FranklinRequest
+	1, // 3: LesterService.MichaelOffer:output_type -> MichaelResponse
+	3, // 4: TrevorService.Distraccion:output_type -> TrevorResponse
+	5, // 5: FranklinService.Distraccion:output_type -> FranklinResponse
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -199,9 +393,9 @@ func file_msg_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_msg_proto_rawDesc), len(file_msg_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   6,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   3,
 		},
 		GoTypes:           file_msg_proto_goTypes,
 		DependencyIndexes: file_msg_proto_depIdxs,

@@ -4,22 +4,41 @@ syntax = "proto3";
 // Define el paquete de Go que se generará. Evita colisiones de nombres.
 option go_package = "/proto";
 
-// El servicio "Greeter" define un conjunto de funciones remotas.
+// El servicio define un conjunto de funciones remotas.
 service LesterService {
-  // Nuestra función remota. Recibe un HelloRequest y devuelve un HelloResponse.
   rpc MichaelOffer (MichaelRequest) returns (MichaelResponse);
 }
 
-// El mensaje de solicitud. Contiene el nombre de la persona a saludar.
+service TrevorService {
+  rpc Distraccion (TrevorRequest) returns (TrevorResponse);
+}
+service FranklinService {
+  rpc Distraccion (FranklinRequest) returns (FranklinResponse);
+}
+
 message MichaelRequest {
   string offer = 1;
 }
 
-// El mensaje de respuesta. Contendrá el saludo final.
 message MichaelResponse {
   uint64 botin = 1;
   int32 pFranklin = 2;
   int32 pTrevor = 3;
   int32 rPolicial = 4;
   string pOferta = 5;
+}
+
+message TrevorRequest {
+  string notificar = 1;
+}
+
+message TrevorResponse {
+  string resultado = 1;
+}
+message FranklinRequest {
+  string notificar = 1;
+}
+
+message FranklinResponse {
+  string resultado = 1;
 }
