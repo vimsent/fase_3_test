@@ -146,6 +146,7 @@ func (x *MichaelResponse) GetPOferta() string {
 type TrevorRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Notificar     string                 `protobuf:"bytes,1,opt,name=notificar,proto3" json:"notificar,omitempty"`
+	PTrevor       int32                  `protobuf:"varint,2,opt,name=pTrevor,proto3" json:"pTrevor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -185,6 +186,13 @@ func (x *TrevorRequest) GetNotificar() string {
 		return x.Notificar
 	}
 	return ""
+}
+
+func (x *TrevorRequest) GetPTrevor() int32 {
+	if x != nil {
+		return x.PTrevor
+	}
+	return 0
 }
 
 type TrevorResponse struct {
@@ -331,9 +339,10 @@ const file_msg_proto_rawDesc = "" +
 	"\tpFranklin\x18\x02 \x01(\x05R\tpFranklin\x12\x18\n" +
 	"\apTrevor\x18\x03 \x01(\x05R\apTrevor\x12\x1c\n" +
 	"\trPolicial\x18\x04 \x01(\x05R\trPolicial\x12\x18\n" +
-	"\apOferta\x18\x05 \x01(\tR\apOferta\"-\n" +
+	"\apOferta\x18\x05 \x01(\tR\apOferta\"G\n" +
 	"\rTrevorRequest\x12\x1c\n" +
-	"\tnotificar\x18\x01 \x01(\tR\tnotificar\".\n" +
+	"\tnotificar\x18\x01 \x01(\tR\tnotificar\x12\x18\n" +
+	"\apTrevor\x18\x02 \x01(\x05R\apTrevor\".\n" +
 	"\x0eTrevorResponse\x12\x1c\n" +
 	"\tresultado\x18\x01 \x01(\tR\tresultado\"/\n" +
 	"\x0fFranklinRequest\x12\x1c\n" +

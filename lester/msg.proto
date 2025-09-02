@@ -30,6 +30,7 @@ message MichaelResponse {
 
 message TrevorRequest {
   string notificar = 1;
+  int32 pTrevor = 2;
 }
 
 message TrevorResponse {

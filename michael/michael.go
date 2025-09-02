@@ -17,7 +17,7 @@ const (
 )
 
 // Function to communicate with either Trevor or Franklin
-func communicateWithDistractionService(ctx context.Context, address string, message string, isTrevor bool) (string, error) {
+func communicateWithDistractionService(ctx context.Context, address string, message string, exito int32, isTrevor bool) (string, error) {
 	// Connect to the distraction service
 	conn, err := grpc.Dial(address, grpc.WithInsecure())
 	if err != nil {
@@ -28,7 +28,7 @@ func communicateWithDistractionService(ctx context.Context, address string, mess
 	if isTrevor {
 		// Communicate with Trevor
 		client := pb.NewTrevorServiceClient(conn)
-		response, err := client.Distraccion(ctx, &pb.TrevorRequest{Notificar: message})
+		response, err := client.Distraccion(ctx, &pb.TrevorRequest{Notificar: message, PTrevor: exito})
 		if err != nil {
 			return "", err
 		}
@@ -127,14 +127,16 @@ func main() {
 	//----------------------------------------FASE-2-------------------------------------
 	log.Println("Inicio FASE 2")
 
-	// Choose which partner to communicate with based on success probabilities
+	// Elegir en base a mayor probabilidad
 	var chosenPartner string
 	var useTrevor bool
+	var exito int32
 	var partnerAddress string
 
 	if pTrevor_job > pFranklin_job {
 		chosenPartner = "Trevor"
 		useTrevor = true
+		exito = pTrevor_job
 		partnerAddress = address_trevor
 	} else {
 		chosenPartner = "Franklin"
@@ -145,29 +147,11 @@ func main() {
 	log.Printf("Contactando a %s (mayor probabilidad de éxito)", chosenPartner)
 
 	// Use the reusable function to communicate with the chosen partner
-	message := "Necesito que crees una distracción para el trabajo"
-	result, err := communicateWithDistractionService(ctx, partnerAddress, message, useTrevor)
+	message := "iniciar distracción"
+	result, err := communicateWithDistractionService(ctx, partnerAddress, message, exito, useTrevor)
 	if err != nil {
 		log.Fatalf("Error al comunicarse con %s: %v", chosenPartner, err)
 	}
 
 	log.Printf("Respuesta de %s: %s", chosenPartner, result)
-
-	/*
-		//Conectar al servidor gRPC
-		conn2, err := grpc.Dial(address_trevor, grpc.WithInsecure())
-		if err != nil {
-			log.Fatalf("Error al conectar al servidor: %v", err)
-		}
-		defer conn2.Close()
-
-		//Crear un nuevo cliente gRPC
-		trevor_client := pb.NewTrevorServiceClient(conn2)
-		test := "hi"
-		resp_trevor, err := trevor_client.Distraccion(ctx, &pb.TrevorRequest{Notificar: test})
-		if err != nil {
-			log.Fatalf("Error al enviar la operación: %v", err)
-		}
-		log.Printf("resultado prueba: %s\n", resp_trevor.Resultado)
-	*/
 }

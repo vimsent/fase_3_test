@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"log"
+	"math/rand"
 	"net"
+	"time"
 
 	pb "trevor/proto"
 
@@ -16,20 +18,27 @@ type server struct {
 
 func (s *server) Distraccion(ctx context.Context, in *pb.TrevorRequest) (*pb.TrevorResponse, error) {
 	log.Printf("Recibida petición de: %v", in.GetNotificar())
-	test := "exito" // Use int32 to match protobuf types
+	turnosNecesarios := 200 - in.GetPTrevor()
+	rand.Seed(time.Now().UnixNano())
+	log.Printf("Turnos necesarios: %d", turnosNecesarios)
+	turnos := int32(0)
+	imprevisto := turnosNecesarios / 2
+	for turnos < turnosNecesarios {
+		if turnos == imprevisto {
+			if rand.Float64() > 0.9 {
+				log.Printf("Trevor está borracho, el trabajo ha fracasado...")
+				return &pb.TrevorResponse{
+					Resultado: "fracaso",
+				}, nil
+			}
+		}
+		log.Printf("Creando distracción...")
+		log.Printf("Turno %d", turnos)
+		turnos++
+	}
 	return &pb.TrevorResponse{
-		// Assuming your pb.MichaelResponse has an appropriate field
-		// For example, if it has a field called "Value":
-		Resultado: test,
+		Resultado: "exito",
 	}, nil
-	/*
-		test := int32(99) // Use int32 to match protobuf types
-		return &pb.MichaelResponse{
-			// Assuming your pb.MichaelResponse has an appropriate field
-			// For example, if it has a field called "Value":
-			RPolicial: test,
-		}, nil
-	*/
 
 }
 
