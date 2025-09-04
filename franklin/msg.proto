@@ -38,6 +38,7 @@ message TrevorResponse {
 }
 message FranklinRequest {
   string notificar = 1;
+  int32 pFranklin = 2;
 }
 
 message FranklinResponse {

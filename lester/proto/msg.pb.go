@@ -242,6 +242,7 @@ func (x *TrevorResponse) GetResultado() string {
 type FranklinRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Notificar     string                 `protobuf:"bytes,1,opt,name=notificar,proto3" json:"notificar,omitempty"`
+	PFranklin     int32                  `protobuf:"varint,2,opt,name=pFranklin,proto3" json:"pFranklin,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -281,6 +282,13 @@ func (x *FranklinRequest) GetNotificar() string {
 		return x.Notificar
 	}
 	return ""
+}
+
+func (x *FranklinRequest) GetPFranklin() int32 {
+	if x != nil {
+		return x.PFranklin
+	}
+	return 0
 }
 
 type FranklinResponse struct {
@@ -344,9 +352,10 @@ const file_msg_proto_rawDesc = "" +
 	"\tnotificar\x18\x01 \x01(\tR\tnotificar\x12\x18\n" +
 	"\apTrevor\x18\x02 \x01(\x05R\apTrevor\".\n" +
 	"\x0eTrevorResponse\x12\x1c\n" +
-	"\tresultado\x18\x01 \x01(\tR\tresultado\"/\n" +
+	"\tresultado\x18\x01 \x01(\tR\tresultado\"M\n" +
 	"\x0fFranklinRequest\x12\x1c\n" +
-	"\tnotificar\x18\x01 \x01(\tR\tnotificar\"0\n" +
+	"\tnotificar\x18\x01 \x01(\tR\tnotificar\x12\x1c\n" +
+	"\tpFranklin\x18\x02 \x01(\x05R\tpFranklin\"0\n" +
 	"\x10FranklinResponse\x12\x1c\n" +
 	"\tresultado\x18\x01 \x01(\tR\tresultado2B\n" +
 	"\rLesterService\x121\n" +
