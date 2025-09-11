@@ -12,7 +12,7 @@ import (
 	"time"
 
 	// Importamos el código generado por protoc
-	pb "lester/proto" // Reemplaza con el path de tu módulo
+	pb "lester/proto/grpc/proto" // Reemplaza con el path de tu módulo
 
 	"google.golang.org/grpc"
 )

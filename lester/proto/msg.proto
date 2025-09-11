@@ -2,7 +2,7 @@
 syntax = "proto3";
 
 // Define el paquete de Go que se generará. Evita colisiones de nombres.
-option go_package = "/proto";
+option go_package = "./grpc/proto;proto";
 
 // El servicio define un conjunto de funciones remotas.
 service LesterService {

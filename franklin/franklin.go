@@ -7,7 +7,7 @@ import (
 	"net"
 	"time"
 
-	pb "franklin/proto"
+	pb "franklin/proto/grpc/proto"
 
 	"google.golang.org/grpc"
 )

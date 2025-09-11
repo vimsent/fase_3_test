@@ -5,15 +5,15 @@ import (
 	"log"
 	"time"
 
-	pb "michael/proto"
+	pb "michael/proto/grpc/proto"
 
 	"google.golang.org/grpc"
 )
 
 const (
-	address_lester   = "localhost:50051"
-	address_trevor   = "localhost:50052"
-	address_franklin = "localhost:50053"
+	address_lester   = "lester:50051"
+	address_trevor   = "trevor:50052"
+	address_franklin = "franklin:50053"
 )
 
 // Function to communicate with either Trevor or Franklin
