@@ -11,9 +11,9 @@ import (
 )
 
 const (
-	address_lester   = "10.35.168.89:50051"
-	address_trevor   = "10.35.168.90:50052"
-	address_franklin = "10.35.168.112:50053"
+	address_lester   = "lester:50051"
+	address_trevor   = "trevor:50052"
+	address_franklin = "franklin:50053"
 )
 
 // Function to communicate with either Trevor or Franklin
